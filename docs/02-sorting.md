@@ -12,6 +12,10 @@
     - [Properties and Time Complexity](#properties-and-time-complexity-2)
   - [2.4 Analyzing Algorithms](#24-analyzing-algorithms)
   - [2.5 Designing Algorithms](#25-designing-algorithms)
+  - [2.6 Heapsort](#26-heapsort)
+    - [Properties and Time Complexity](#properties-and-time-complexity-3)
+  - [2.7 Quicksort](#27-quicksort)
+    - [Properties and Time Complexity](#properties-and-time-complexity-4)
   - [Key Takeaways](#key-takeaways)
   - [Sorting Table](#sorting-table)
 
@@ -174,9 +178,21 @@ sequenceDiagram
 
 ## 2.4 Analyzing Algorithms
 
-- **Running time** depends on input size `n`.
-- We estimate the number of *primitive operations* (comparisons, assignments).
-- Use **asymptotic analysis** (Big-O, Θ, Ω) to compare growth rates.
+- **Running time** depends on input size `n`, and often on the input itself.
+- We count *primitive operations* (comparisons, moves), each assumed to take constant time (the RAM model).
+- We usually quote the **worst case**: it is an upper bound for any input.
+- **Asymptotic analysis** (O, Θ, Ω) keeps only the fastest growing term, so `n(n-1)/2` becomes Θ(n²).
+
+[analyzing_algorithms.cpp](../src/foundations/analyzing_algorithms.cpp) counts these operations for two sorts,
+and [test_analysis.cpp](../tests/test_analysis.cpp) checks the formulas below:
+
+| Algorithm                    | Comparisons           | Moves                 | Growth     |
+| :--------------------------- | :-------------------- | :-------------------- | :--------- |
+| Insertion sort, best case    | `n-1`                 | `2(n-1)`              | Θ(n)       |
+| Insertion sort, worst case   | `n(n-1)/2`            | `2(n-1) + n(n-1)/2`   | Θ(n²)      |
+| Merge sort, `n` a power of 2 | at most `n lg n`      | `2n lg n`             | Θ(n log n) |
+
+Merge sort follows from its recurrence `T(n) = 2T(n/2) + Θ(n)`: there are `lg n` levels of merging, each costing Θ(n).
 
 ## 2.5 Designing Algorithms
 
@@ -185,6 +201,39 @@ sequenceDiagram
   - **Dynamic Programming**
   - **Greedy Methods**
 - These form the foundation for the rest of this repo and computer science algorithms in general.
+
+## 2.6 Heapsort
+
+See this repo's cpp implementation for [heapsort](../src/sorting/heapsort.cpp)
+
+Treats the array as a binary **max-heap**, where the children of index `i` are `2i+1` and `2i+2`.
+
+1. Build a max-heap from the array, O(n).
+2. Swap the root (the maximum) with the last element of the heap, and shrink the heap by one.
+3. Restore the heap from the root, O(log n), and repeat from step 2.
+
+### Properties and Time Complexity
+- Best case: **O(n log n)** (distinct elements)
+- Worst case: **O(n log n)**
+- Average case: **O(n log n)**
+- Space: **O(1)** (in-place)
+- Stable: **No**
+
+## 2.7 Quicksort
+
+See this repo's cpp implementation for [quicksort](../src/sorting/quicksort.cpp)
+
+A **divide-and-conquer** algorithm which does its work before recursing.
+
+1. Partition the array around a pivot (here, the last element): smaller or equal elements go left, larger go right.
+2. The pivot is now in its final position. Sort both sides the same way.
+
+### Properties and Time Complexity
+- Best case: **O(n log n)** (balanced partitions)
+- Worst case: **O(n²)** (already sorted, or all elements equal)
+- Average case: **O(n log n)**
+- Space: **O(log n)** (recursing only into the smaller side)
+- Stable: **No**
 
 ## Key Takeaways
 

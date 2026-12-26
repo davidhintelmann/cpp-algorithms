@@ -22,11 +22,14 @@ cpp-algorithms/
 │
 ├── include/                 # Reusable headers
 │   └── algorithms/
+│       ├── analysis.hpp
 │       ├── sorting.hpp
 │       ├── graph.hpp
 │       └── dp.hpp
 │
 ├── src/                     # Algorithm implementations
+│   ├── foundations/
+│   │   └── analyzing_algorithms.cpp
 │   ├── sorting/
 │   │   ├── insertion_sort.cpp
 │   │   ├── quicksort.cpp
@@ -41,6 +44,7 @@ cpp-algorithms/
 │   └── ...
 │
 └── tests/                   # Unit tests
+    ├── test_analysis.cpp
     ├── test_sorting.cpp
     ├── test_graphs.cpp
     └── ...
@@ -73,10 +77,10 @@ make
    - [x] Bubble Sort
    - [x] Insertion Sort
    - [x] Merge Sort
-   - [ ] Analyzing Algorithms
+   - [x] Analyzing Algorithms
 2. Sorting & Order Statistics
-   - [ ] Heapsort
-   - [ ] Quicksort
+   - [x] Heapsort
+   - [x] Quicksort
    - [ ] Counting Sort
    - [ ] Radix Sort
    - [ ] Bucket Sort

@@ -11,6 +11,7 @@
  */
 
 #include <vector>
+#include "algorithms/sorting.hpp"
 
 static void merge(std::vector<int>& input, size_t p, size_t q, size_t r) {
     size_t nl = q-p+1; // length of input[p:q]
