@@ -1,13 +1,16 @@
 #ifndef CPP_ALGORITHMS_SORTING_HPP
 #define CPP_ALGORITHMS_SORTING_HPP
 
+#include <cstddef>
 #include <vector>
 #include <algorithm>
 #include <iterator>
 
 void bubble_sort(std::vector<int>& input);
 void insertion_sort(std::vector<int>& input);
-void merge_sort(std::vector<int>& input, size_t p, size_t r);
+void merge_sort(std::vector<int>& input, std::size_t p, std::size_t r);
+void heapsort(std::vector<int>& input);
+void quicksort(std::vector<int>& input, std::size_t p, std::size_t r);
 
 template <typename Iterator>
 void insertion_sort_template(Iterator start, Iterator end) {

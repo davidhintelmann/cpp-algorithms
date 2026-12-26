@@ -24,6 +24,7 @@ target_include_directories(algorithms PUBLIC include)
 enable_testing()
 add_executable(runTests
     tests/test_sorting.cpp
+    tests/test_analysis.cpp
     # tests/test_graphs.cpp
 )
 target_link_libraries(runTests
